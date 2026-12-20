@@ -39,27 +39,27 @@ export default function AboutSection() {
             Hi, I&apos;m <span className="gradient-text">Parth Pandey</span> 👋
           </h2>
           <p className="text-slate-400 leading-relaxed mb-4">
-            Driven <strong className="text-slate-200">Cybersecurity Engineer &amp; B.Tech CSE Graduate</strong> (CGPA 8.3, GATE CS 2026 Qualified: 355) 
-            with 10+ virtual internships across <strong className="text-slate-200">Zscaler, Palo Alto Networks, Fortinet, 
-            Google Cloud &amp; AWS</strong>. Certified in <strong className="text-slate-200">Google Cybersecurity Professional, Google IT Support, and OWASP Top 10 Application Defense</strong>, with hands-on training in <strong className="text-slate-200">Cisco CCNA / CompTIA Network+ and EC-Council CEH v13 (Unisoft)</strong>. Hands-on with enterprise firewalls (Check Point Gaia, FortiGate), 
-            ZTNA frameworks, and TCP/IP packet analysis. Actively building <strong className="text-emerald-400">Red Team &amp; Blue Team</strong> competencies 
-            via PortSwigger Web Security Academy, OverTheWire wargames, TryHackMe (Top 2% | Level 12 [GURU]), Hack The Box, and Splunk SIEM.
+            Driven <strong className="text-slate-200">Cybersecurity Engineer &amp; B.Tech CSE Graduate</strong> (CGPA 8.3, GATE CS 2026 Qualified: 355)
+            with 10+ virtual internships across <strong className="text-slate-200">Zscaler, Palo Alto Networks, Fortinet,
+              Google Cloud &amp; AWS</strong>. Certified in <strong className="text-slate-200">Google Cybersecurity Professional, Google IT Support, and OWASP Top 10 Application Defense</strong>, with hands-on training in <strong className="text-slate-200">Cisco CCNA / CompTIA Network+ and EC-Council CEH v13 (Unisoft)</strong>. Hands-on with enterprise firewalls (Check Point Gaia, FortiGate),
+            ZTNA frameworks, and TCP/IP packet analysis. Actively building <strong className="text-emerald-400">Red Team &amp; Blue Team</strong> competencies
+            via PortSwigger Web Security Academy, OverTheWire wargames, TryHackMe (Top 1% | Level 13 [LEGEND]), Hack The Box, and Splunk SIEM.
           </p>
 
           {/* TryHackMe Stats */}
           <div className="flex flex-wrap items-center gap-3 mb-5 p-3 rounded-xl bg-slate-800/40 border border-slate-700/40">
-            <a href="https://tryhackme.com/p/parthrspandey25" target="_blank" rel="noopener noreferrer" 
+            <a href="https://tryhackme.com/p/parthrspandey25" target="_blank" rel="noopener noreferrer"
               className="text-xs font-mono font-bold text-emerald-400 hover:text-emerald-300 transition-colors">
-              TryHackMe [GURU]
+              TryHackMe [LEGEND]
             </a>
             <span className="text-xs text-slate-500">|</span>
-            <span className="text-xs font-mono text-cyan-400 font-bold">Top 2% (#42,194)</span>
+            <span className="text-xs font-mono text-cyan-400 font-bold">Top 1% (#24,609)</span>
             <span className="text-xs text-slate-500">|</span>
-            <span className="text-xs font-mono text-slate-300">115+ Rooms</span>
+            <span className="text-xs font-mono text-slate-300">153 Rooms</span>
             <span className="text-xs text-slate-500">|</span>
-            <span className="text-xs font-mono text-orange-400">🔥 122-day streak</span>
+            <span className="text-xs font-mono text-orange-400">🔥 181-day streak</span>
             <span className="text-xs text-slate-500">|</span>
-            <span className="text-xs font-mono text-purple-400">23 Badges (Diamond)</span>
+            <span className="text-xs font-mono text-purple-400">27 Badges (Diamond)</span>
           </div>
 
           <div className="flex flex-wrap gap-3">

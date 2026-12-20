@@ -48,7 +48,7 @@ const SOCIAL = [
   {
     icon: <TryhackmeIcon size={18} className="text-rose-400" />,
     label: "TryHackMe",
-    value: "tryhackme.com/p/parthrspandey25 [Top 2%]",
+    value: "tryhackme.com/p/parthrspandey25 [Top 1%]",
     href: "https://tryhackme.com/p/parthrspandey25",
     color: "hover:border-rose-500/50 hover:shadow-[0_8px_30px_rgba(244,63,94,0.2)]",
   },

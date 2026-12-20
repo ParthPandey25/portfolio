@@ -502,7 +502,7 @@ function FirewallTopologyVisualizer() {
 // ==========================================
 function CyberLabTerminalVisualizer() {
   const [history, setHistory] = useState([
-    { cmd: "whoami", res: "root@kali:~$ TryHackMe Top 2% [GURU] Rank" },
+    { cmd: "whoami", res: "root@kali:~$ TryHackMe Top 1% [LEGEND] Rank" },
     { cmd: "nmap -sC -sV -T4 10.10.114.89", res: "PORT 22/tcp open ssh OpenSSH 8.2p1\nPORT 80/tcp open http Apache/2.4.41\nPORT 445/tcp open smb Samba 4.3" },
     { cmd: "cat /root/flag.txt", res: "THM{p4rth_r3d_t34m_priv_3sc_m4st3r}" },
   ]);

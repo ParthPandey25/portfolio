@@ -136,12 +136,12 @@ export default function ExperiencePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="glass-card rounded-xl p-5 border border-emerald-500/20 hover:border-emerald-500/40 transition-all">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-bold">Winner — 1st Place</span>
+                <span className="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-bold">Participant</span>
                 <span className="text-xs font-mono text-slate-500">2025</span>
               </div>
               <h4 className="font-bold text-slate-100 text-base">Ennovate &apos;25 Project Hackathon</h4>
               <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                Won Project Excellence Award for Serverless Mass Emailing System with AWS SES, Lambda &amp; Alexa (50k+ emails/batch, zero-cost cloud architecture).
+                Participated and presented Serverless Mass Emailing System with AWS SES, Lambda &amp; Alexa (50k+ emails/batch, zero-cost cloud architecture).
               </p>
             </div>
 

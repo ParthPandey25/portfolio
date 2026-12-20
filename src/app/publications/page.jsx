@@ -118,7 +118,7 @@ export default function PublicationsPage() {
             <ShieldAlert size={14} className="text-cyan-400" /> 23 CyberLab Security Articles
           </span>
           <span className="flex items-center gap-2 px-4 py-2 glass-card rounded-full border border-slate-800/60 text-sm">
-            <Award size={14} className="text-purple-400" /> TryHackMe Top 2% [GURU]
+            <Award size={14} className="text-purple-400" /> TryHackMe Top 1% [LEGEND]
           </span>
         </div>
 
@@ -322,7 +322,7 @@ export default function PublicationsPage() {
         <div className="p-5 rounded-2xl border border-slate-800 bg-gradient-to-r from-emerald-950/20 via-slate-900/40 to-cyan-950/20 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h4 className="text-sm font-bold text-white">Explore Full CyberLab Archive</h4>
-            <p className="text-xs text-slate-400">Browse all 23 articles categorized across TryHackMe, Coursera, Labs, and SOC operations.</p>
+            <p className="text-xs text-slate-400">Browse all 37 articles categorized across TryHackMe, Coursera, Labs, and SOC operations.</p>
           </div>
           <a
             href="https://parthpandey25.github.io/parthpandey-cyberlab/"

@@ -124,7 +124,7 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="TryHackMe"
-              title="TryHackMe: parthrspandey25 (Top 2% Global)"
+              title="TryHackMe: parthrspandey25 (Top 1% Global)"
               className="p-2 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800 transition-colors"
             >
               <TryhackmeIcon size={17} />

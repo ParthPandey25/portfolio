@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   Activity,
   Boxes,
@@ -22,6 +22,10 @@ import {
   BookOpen,
   FileText,
   Zap,
+  Folder,
+  FolderOpen,
+  ChevronDown,
+  ChevronUp,
 } from "lucide-react";
 import { GithubIcon } from "./SocialIcons";
 import TiltCard from "./TiltCard";
@@ -48,7 +52,7 @@ const projects = [
       "Technical deep-dive into hands-on offensive security realities: four detailed breakdowns where standard automated tools failed (the 850k-word dictionary freeze, the Netcat dumb shell trap, the vanishing Meterpreter session, and modern Windows root DACLs) and the exact architectural troubleshooting pivots used to unlock the root shell.",
     icon: <BookOpen className="text-cyan-400" size={26} />,
     color: "cyan",
-    tags: ["Medium Story", "TryHackMe [GURU]", "Tool Troubleshooting", "Kernel Exploits", "PrivEsc"],
+    tags: ["Medium Story", "TryHackMe [LEGEND]", "Tool Troubleshooting", "Kernel Exploits", "PrivEsc"],
     status: "completed",
     featured: true,
     github: "https://github.com/ParthPandey25/parthpandey-cyberlab",
@@ -82,10 +86,10 @@ const projects = [
   {
     title: "Enterprise Secure Finance Platform & Web App Penetration Audit",
     description:
-      "Full-stack financial management platform (Spring Boot Java Security + Express/Node.js API + React) hardened against OWASP Top 10 vulnerabilities. Features comprehensive DAST/SAST penetration testing documentation, JWT RBAC, BOLA/IDOR mitigation, rate limiting, and automated security audit test cases.",
+      "Full-stack financial management platform (Spring Boot Java Security + Express/Node.js API + React) hardened with OWASP Top 10 controls and mapped to MITRE ATT&CK threat vectors. Features DAST/SAST penetration testing documentation, JWT RBAC, BOLA/IDOR mitigation, rate limiting, and automated security audit test cases.",
     icon: <Wallet className="text-emerald-400" size={26} />,
     color: "emerald",
-    tags: ["Web App Pentesting", "OWASP Top 10", "Spring Security", "Java", "React", "JWT Auth", "Secure Coding"],
+    tags: ["OWASP Top 10", "MITRE ATT&CK", "Web App Pentesting", "Spring Security", "JWT RBAC", "BOLA/IDOR Defense"],
     status: "completed",
     featured: true,
     github: "https://github.com/ParthPandey25/Finance-Management-WebApp",
@@ -93,10 +97,10 @@ const projects = [
   {
     title: "TryHackMe Walkthroughs & Port-by-Port CyberLab Blog",
     description:
-      "Public security research blog and port-by-port vulnerability assessments across Metasploitable targets and 8+ published TryHackMe CTF walkthroughs (EternalBlue MS17-010, Mr. Robot, Ice, Windows PrivEsc). Features in-depth tool troubleshooting and defensive hardening insights.",
+      "Public security research blog updated through Dec 17, 2026, covering 153 completed TryHackMe rooms, Advent of Cyber challenges, and port-by-port Metasploitable assessments. Documents root-cause methodology, tool failure pivots, and defensive hardening.",
     icon: <Network className="text-rose-400" size={26} />,
     color: "rose",
-    tags: ["TryHackMe", "8 Published Posts", "Nmap", "Metasploit", "PrivEsc", "Jekyll Blog"],
+    tags: ["TryHackMe [LEGEND]", "153 Rooms", "Updated Dec 2026", "Nmap", "Metasploit", "Jekyll Blog"],
     status: "completed",
     featured: true,
     github: "https://github.com/ParthPandey25/parthpandey-cyberlab",
@@ -111,7 +115,7 @@ const projects = [
     color: "emerald",
     tags: ["Computer Vision", "YOLOv8", "MediaPipe", "Gemini AI", "PyTorch", "Flask"],
     status: "completed",
-    featured: true,
+    category: "fullstack",
     github: "https://github.com/ParthPandey25/Yoga-Guru-AI",
   },
   {
@@ -122,7 +126,7 @@ const projects = [
     color: "cyan",
     tags: ["Docker Compose", "FastAPI", "Express.js", "Scikit-Learn", "React", "Microservices"],
     status: "completed",
-    featured: true,
+    category: "fullstack",
     github: "https://github.com/ParthPandey25/employee-salary-prediction",
   },
   {
@@ -133,6 +137,7 @@ const projects = [
     color: "purple",
     tags: ["React (Vite)", "Express.js", "MongoDB", "Razorpay", "REST APIs"],
     status: "completed",
+    category: "fullstack",
     github: "https://github.com/ParthPandey25/BookMyShow-Clone",
   },
   {
@@ -143,6 +148,7 @@ const projects = [
     color: "emerald",
     tags: ["TensorFlow", "Keras", "Transfer Learning", "Gradio", "EfficientNet"],
     status: "completed",
+    category: "fullstack",
     github: "https://github.com/ParthPandey25/garbage-classification-cnn",
   },
   {
@@ -153,6 +159,7 @@ const projects = [
     color: "cyan",
     tags: ["Alexa Skills", "AWS Lambda", "Amazon SES", "Python", "Boto3"],
     status: "completed",
+    category: "fullstack",
     github: "https://github.com/ParthPandey25/alexa-voice-mass-email",
   },
   {
@@ -163,6 +170,7 @@ const projects = [
     color: "purple",
     tags: ["Python", "OpenCV", "NumPy", "Cryptography", "Security"],
     status: "completed",
+    category: "fullstack",
     github: "https://github.com/ParthPandey25/Stegenography_image",
   },
   {
@@ -173,6 +181,7 @@ const projects = [
     color: "blue",
     tags: ["JavaScript (ES6+)", "HTML5 Drag & Drop", "CSS Grid", "LocalStorage"],
     status: "completed",
+    category: "fullstack",
     github: "https://github.com/ParthPandey25/Tasky-App",
   },
 ];
@@ -238,6 +247,121 @@ const colorMap = {
 
 export default function ProjectVault() {
   const [activeModalProject, setActiveModalProject] = useState(null);
+  const [showFullStackArchive, setShowFullStackArchive] = useState(false);
+
+  const securityProjects = projects.filter((p) => p.category !== "fullstack");
+  const fullStackProjects = projects.filter((p) => p.category === "fullstack");
+
+  const renderProjectCard = (project, idx) => {
+    const c = colorMap[project.color] || colorMap.emerald;
+
+    return (
+      <motion.div
+        key={project.title}
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ delay: idx * 0.05, duration: 0.4 }}
+      >
+        <TiltCard className="h-full">
+          <div
+            className={`relative h-full flex flex-col justify-between rounded-2xl border border-slate-800/60 bg-slate-900/40 backdrop-blur-xl p-6 transition-all duration-300 ${c.border} ${c.glow}`}
+          >
+            {/* Subtle gradient overlay */}
+            <div
+              className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${c.gradient} opacity-20 pointer-events-none`}
+            />
+
+            <div className="relative z-10 flex flex-col h-full gap-4">
+              {/* Header row */}
+              <div className="flex items-start justify-between gap-3">
+                <div className={`p-3 rounded-xl border ${c.iconBg}`}>
+                  {project.icon}
+                </div>
+                <div className="flex items-center gap-2">
+                  {project.featured && (
+                    <span className="flex items-center gap-1 text-xs font-mono px-2.5 py-1 rounded-full border text-amber-300 bg-amber-500/10 border-amber-500/20">
+                      <Sparkles size={11} /> Featured
+                    </span>
+                  )}
+                  <span
+                    className={`flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-full border ${
+                      project.status === "in-progress"
+                        ? "text-yellow-400 bg-yellow-500/10 border-yellow-500/20"
+                        : "text-emerald-400 bg-emerald-500/10 border-emerald-500/20"
+                    }`}
+                  >
+                    {project.status === "in-progress" ? (
+                      <Clock size={11} />
+                    ) : (
+                      <CheckCircle2 size={11} />
+                    )}
+                    {project.status === "in-progress" ? "In Progress" : "Completed"}
+                  </span>
+                </div>
+              </div>
+
+              {/* Title & Description */}
+              <div>
+                <h3 className="text-lg font-bold text-slate-100 mb-2 leading-snug">
+                  {project.title}
+                </h3>
+                <p className="text-slate-400 text-sm leading-relaxed">
+                  {project.description}
+                </p>
+              </div>
+
+              {/* Tags */}
+              <div className="flex flex-wrap gap-1.5 mt-auto">
+                {project.tags.map((tag, i) => (
+                  <span
+                    key={i}
+                    className={`px-2.5 py-1 rounded-full text-xs font-mono border ${c.tag}`}
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              {/* Interactive 3D / Live Simulator CTA */}
+              <button
+                type="button"
+                onClick={() => setActiveModalProject(project)}
+                className="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-emerald-500/15 via-cyan-500/15 to-emerald-500/15 border border-emerald-500/30 text-emerald-300 hover:from-emerald-500/25 hover:to-cyan-500/25 text-xs font-mono font-bold transition-all flex items-center justify-center gap-1.5 shadow-[0_0_15px_rgba(16,185,129,0.15)] group"
+              >
+                <Zap size={13} className="text-emerald-400 group-hover:scale-110 transition-transform" />
+                Launch Interactive 3D / Live Simulator ⚡
+              </button>
+
+              {/* Links */}
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-800/60 mt-1">
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 text-xs text-slate-300 hover:text-emerald-400 font-mono transition-colors"
+                >
+                  <GithubIcon size={13} /> View Repository →
+                </a>
+
+                {project.articleUrl && (
+                  <a
+                    href={project.articleUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1 text-xs text-cyan-400 hover:text-cyan-300 font-mono transition-colors"
+                  >
+                    <ExternalLink size={12} />
+                    {project.articleLabel || "Read Walkthrough →"}
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        </TiltCard>
+      </motion.div>
+    );
+  };
 
   return (
     <div className="max-w-6xl mx-auto px-4">
@@ -246,134 +370,72 @@ export default function ProjectVault() {
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-xs font-mono mb-3">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-            ENGINEERED SYSTEMS &amp; LABS
+            CYBERSECURITY &amp; ENGINEERED LABS
           </div>
           <h2 className="text-3xl md:text-4xl font-extrabold text-slate-100 tracking-tight">
-            Security &amp; Software <span className="gradient-text">Project Vault</span>
+            Core Security <span className="gradient-text">Project Vault</span>
           </h2>
           <p className="text-slate-400 text-sm md:text-base mt-2 max-w-xl">
-            Production-grade cybersecurity pipelines, SIEM correlation engines, low-level network protocol parsers, and full-stack software deployments.
+            Interview-ready cybersecurity pipelines: SIEM correlation, MITRE ATT&amp;CK &amp; OWASP Top 10 web defense, low-level packet analysis, and firewall topology auditing.
           </p>
         </div>
 
         <div className="flex items-center gap-2 text-xs font-mono text-slate-500 bg-slate-800/40 border border-slate-700/40 px-3 py-1.5 rounded-lg w-fit">
           <span className="w-2 h-2 rounded-full bg-emerald-400" />
-          <span>{projects.length} Repositories Synchronized</span>
+          <span>{securityProjects.length} Core Security + {fullStackProjects.length} Archived Full-Stack</span>
         </div>
       </div>
 
-      {/* Projects Grid */}
+      {/* Core Cybersecurity Projects Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {projects.map((project, idx) => {
-          const c = colorMap[project.color] || colorMap.emerald;
+        {securityProjects.map((project, idx) => renderProjectCard(project, idx))}
+      </div>
 
-          return (
+      {/* Collapsible Folder: Full-Stack, AI & Cloud Engineering Archive */}
+      <div className="mt-10 rounded-2xl border border-slate-800/70 bg-slate-900/50 backdrop-blur-xl overflow-hidden">
+        <button
+          type="button"
+          onClick={() => setShowFullStackArchive((prev) => !prev)}
+          className="w-full flex items-center justify-between gap-4 px-6 py-4 text-left hover:bg-slate-800/40 transition-colors group"
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="p-2.5 rounded-xl bg-slate-800/90 border border-slate-700/60 shrink-0">
+              {showFullStackArchive ? (
+                <FolderOpen size={20} className="text-amber-400" />
+              ) : (
+                <Folder size={20} className="text-amber-400/80 group-hover:text-amber-400" />
+              )}
+            </div>
+            <div className="min-w-0">
+              <h3 className="text-base font-bold text-slate-100">
+                Full-Stack, AI &amp; Cloud Engineering Archive ({fullStackProjects.length} Projects)
+              </h3>
+              <p className="text-xs text-slate-400 truncate">
+                Software engineering, ML/CV, Docker microservices, and serverless AWS builds grouped under one roof
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2 text-xs font-mono text-cyan-400 shrink-0">
+            <span>{showFullStackArchive ? "Collapse Folder" : "Open Folder"}</span>
+            {showFullStackArchive ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+          </div>
+        </button>
+
+        <AnimatePresence>
+          {showFullStackArchive && (
             <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.05, duration: 0.4 }}
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.3 }}
+              className="overflow-hidden border-t border-slate-800/70"
             >
-              <TiltCard className="h-full">
-                <div
-                  className={`relative h-full flex flex-col justify-between rounded-2xl border border-slate-800/60 bg-slate-900/40 backdrop-blur-xl p-6 transition-all duration-300 ${c.border} ${c.glow}`}
-                >
-                  {/* Subtle gradient overlay */}
-                  <div
-                    className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${c.gradient} opacity-20 pointer-events-none`}
-                  />
-
-                  <div className="relative z-10 flex flex-col h-full gap-4">
-                    {/* Header row */}
-                    <div className="flex items-start justify-between gap-3">
-                      <div className={`p-3 rounded-xl border ${c.iconBg}`}>
-                        {project.icon}
-                      </div>
-                      <div className="flex items-center gap-2">
-                        {project.featured && (
-                          <span className="flex items-center gap-1 text-xs font-mono px-2.5 py-1 rounded-full border text-amber-300 bg-amber-500/10 border-amber-500/20">
-                            <Sparkles size={11} /> Featured
-                          </span>
-                        )}
-                        <span
-                          className={`flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-full border ${
-                            project.status === "in-progress"
-                              ? "text-yellow-400 bg-yellow-500/10 border-yellow-500/20"
-                              : "text-emerald-400 bg-emerald-500/10 border-emerald-500/20"
-                          }`}
-                        >
-                          {project.status === "in-progress" ? (
-                            <Clock size={11} />
-                          ) : (
-                            <CheckCircle2 size={11} />
-                          )}
-                          {project.status === "in-progress" ? "In Progress" : "Completed"}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Title & Description */}
-                    <div>
-                      <h3 className="text-lg font-bold text-slate-100 mb-2 leading-snug">
-                        {project.title}
-                      </h3>
-                      <p className="text-slate-400 text-sm leading-relaxed">
-                        {project.description}
-                      </p>
-                    </div>
-
-                    {/* Tags */}
-                    <div className="flex flex-wrap gap-1.5 mt-auto">
-                      {project.tags.map((tag, i) => (
-                        <span
-                          key={i}
-                          className={`px-2.5 py-1 rounded-full text-xs font-mono border ${c.tag}`}
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    {/* Interactive 3D / Live Simulator CTA */}
-                    <button
-                      type="button"
-                      onClick={() => setActiveModalProject(project)}
-                      className="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-emerald-500/15 via-cyan-500/15 to-emerald-500/15 border border-emerald-500/30 text-emerald-300 hover:from-emerald-500/25 hover:to-cyan-500/25 text-xs font-mono font-bold transition-all flex items-center justify-center gap-1.5 shadow-[0_0_15px_rgba(16,185,129,0.15)] group"
-                    >
-                      <Zap size={13} className="text-emerald-400 group-hover:scale-110 transition-transform" />
-                      Launch Interactive 3D / Live Simulator ⚡
-                    </button>
-
-                    {/* Links */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-800/60 mt-1">
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-1.5 text-xs text-slate-300 hover:text-emerald-400 font-mono transition-colors"
-                      >
-                        <GithubIcon size={13} /> View Repository →
-                      </a>
-
-                      {project.articleUrl && (
-                        <a
-                          href={project.articleUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-1 text-xs text-cyan-400 hover:text-cyan-300 font-mono transition-colors"
-                        >
-                          <ExternalLink size={12} />
-                          {project.articleLabel || "Read Walkthrough →"}
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </TiltCard>
+              <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-950/40">
+                {fullStackProjects.map((project, idx) => renderProjectCard(project, idx))}
+              </div>
             </motion.div>
-          );
-        })}
+          )}
+        </AnimatePresence>
       </div>
 
       {/* CTA to full projects page */}

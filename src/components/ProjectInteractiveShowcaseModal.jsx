@@ -1355,9 +1355,9 @@ export default function ProjectInteractiveShowcaseModal({ project, onClose }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 hover:bg-rose-500/20 text-xs font-mono transition-colors"
-                title="Parth Pandey TryHackMe Profile (Top 2% Global)"
+                title="Parth Pandey TryHackMe Profile (Top 1% Global)"
               >
-                <TryhackmeIcon size={14} /> TryHackMe [Top 2%]
+                <TryhackmeIcon size={14} /> TryHackMe [Top 1%]
               </a>
             </div>
 

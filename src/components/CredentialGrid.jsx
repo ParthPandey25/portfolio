@@ -21,7 +21,10 @@ import {
 /* ------------------------------------------------------------------ */
 /*  Helper — builds a /certificates/ URL, encoding special characters  */
 /* ------------------------------------------------------------------ */
-const cert = (filename) => `/certificates/${encodeURIComponent(filename)}`;
+const cert = (filename) =>
+  /^https?:\/\//.test(filename)
+    ? filename
+    : `/certificates/${encodeURIComponent(filename)}`;
 
 /* ================================================================== */
 /*  CREDENTIALS (HIERARCHICAL / NESTED SUB-FOLDER SYSTEM)             */
@@ -245,14 +248,109 @@ const ALL_CREDS = [
     desc: "Rigorous specialization in auditing, testing, and mitigating the critical OWASP Top 10 web vulnerabilities — including Broken Access Control (BOLA/IDOR), Cryptographic Failures, Injection attacks (SQLi/XSS), Insecure Design, and Security Misconfiguration.",
     mainFile: "Coursera OWASP TOP 10 2023 INFOSEC PARTH.pdf",
     mainLabel: "🏆 View Official OWASP Top 10 Certificate",
-    subBadge: "AppSec & DAST Specialization",
+    subBadge: "AppSec & DAST Specialization (Infosec)",
     subCerts: [
       {
         title: "OWASP Top 10: 2023 Certification of Completion",
         file: "Coursera OWASP TOP 10 2023 INFOSEC PARTH.pdf",
-        tag: "Web Security & Vulnerability Auditing",
+        tag: "Infosec · Web Security & Vulnerability Auditing",
+      },
+      {
+        title: "OWASP Top 10 - 2021 Master Specialization",
+        file: "Coursera PArth Pandey OWASP Top 10 - 2021.pdf",
+        tag: "Infosec · Specialization Certificate",
+      },
+      {
+        title: "OWASP Top 10 — Welcome and Risks 1–5",
+        file: "Coursera PArth Pandey OWASP Top 10 - Welcome and Risks 1-5.pdf",
+        tag: "Infosec · Broken Access Control, Crypto, Injection",
+      },
+      {
+        title: "OWASP Top 10 — Risks 6–10",
+        file: "Coursera PArth Pandey OWASP Top 10 - Risks 6-10.pdf",
+        tag: "Infosec · Vulnerable Components, Auth, SSRF",
+      },
+      {
+        title: "Previous OWASP Risks",
+        file: "Coursera PArth Pandey Previous OWASP Risks.pdf",
+        tag: "Infosec · Historical AppSec Vectors",
       },
     ],
+  },
+
+  // 6b. Cyber Security: DevOps Specialization (Macquarie University / Coursera)
+  {
+    title: "Cyber Security: DevOps Specialization (Applied Crypto, DevSecOps & AI Security)",
+    issuer: "Macquarie University Cyber Skills Academy / Coursera",
+    abbr: "MACQUARIE-DEVSECOPS",
+    category: "security",
+    icon: <ShieldCheck size={22} className="text-cyan-400" />,
+    color: "cyan",
+    desc: "3-course specialization by Macquarie University Cyber Skills Academy covering applied cryptography, embedding security into CI/CD DevSecOps pipelines, and defending AI systems against adversarial threats.",
+    mainFile: "Coursera Parth Pandey Cyber Security DevOps.pdf",
+    mainLabel: "🏆 View Macquarie DevOps Specialization",
+    subBadge: "3 Specialization Courses Included",
+    subCerts: [
+      {
+        title: "Cyber Security: Applied Cryptography",
+        file: "Coursera Parth Pandey Cyber Security Applied Cryptography.pdf",
+        tag: "Macquarie University · Encryption & PKI",
+      },
+      {
+        title: "Cyber Security: DevSecOps",
+        file: "Coursera Parth Pandey Cyber Security DevSecOps.pdf",
+        tag: "Macquarie University · CI/CD Security",
+      },
+      {
+        title: "Cyber Security: Security of AI",
+        file: "Coursera Parth Pandey Cyber Security Security of AI.pdf",
+        tag: "Macquarie University · AI Threat Defense",
+      },
+    ],
+  },
+
+  // 6c. Cyber Security: GRC Specialization (Macquarie University / Coursera)
+  {
+    title: "Cyber Security: Essentials for Governance, Risk & Compliance (GRC)",
+    issuer: "Macquarie University Cyber Skills Academy / Coursera",
+    abbr: "MACQUARIE-GRC",
+    category: "security",
+    icon: <Briefcase size={22} className="text-amber-400" />,
+    color: "yellow",
+    desc: "3-course specialization by Macquarie University Cyber Skills Academy covering enterprise security governance, risk management & compliance frameworks, and incident response from theory to practice.",
+    mainFile: "Coursera Parth Pandey Cyber Security Essentials for GRC.pdf",
+    mainLabel: "🏆 View Macquarie GRC Specialization",
+    subBadge: "3 Specialization Courses Included",
+    subCerts: [
+      {
+        title: "Cyber Security: GRC Part 1 — Governance",
+        file: "Coursera Parth Pandey Cyber Security GRC Part 1 - Governance.pdf",
+        tag: "Macquarie University · Governance Frameworks",
+      },
+      {
+        title: "Cyber Security: GRC Part 2 — Risk Management & Compliance",
+        file: "Coursera Parth Pandey Cyber Security GRC Part 2 - Risk Management and Compliance.pdf",
+        tag: "Macquarie University · Risk & Compliance",
+      },
+      {
+        title: "Cyber Security: Incident Response — Theory to Practice",
+        file: "Coursera Parth Pandey Cyber Security Incident Response - Theory to.pdf",
+        tag: "Macquarie University · Incident Response",
+      },
+    ],
+  },
+
+  // 6d. Programming in Python (Meta / Coursera)
+  {
+    title: "Programming in Python",
+    issuer: "Meta / Coursera",
+    abbr: "META-PYTHON",
+    category: "cloud",
+    icon: <BookOpen size={22} className="text-blue-400" />,
+    color: "blue",
+    desc: "Verified Python engineering course taught by Meta Experts covering data structures, object-oriented programming, testing, and automation.",
+    mainFile: "Coursera Parth Pandey Programming in Python from meta.pdf",
+    mainLabel: "🏆 View Meta Python Certificate",
   },
 
   // 7. Check Point Software Technologies (Program Bundle)
@@ -323,17 +421,35 @@ const ALL_CREDS = [
     ],
   },
 
-  // 10. TryHackMe Top 2% Standalone
+  // 10. THM Work — TryHackMe Top 1% + Advent of Cyber Certificates
   {
-    title: "TryHackMe — Top 2% Global Rank (Level 12 [GURU])",
+    title: "THM Work — TryHackMe Top 1% Global Rank (Level 13 [LEGEND])",
     issuer: "TryHackMe",
-    abbr: "THM-GLOBAL-TOP2",
+    abbr: "THM-GLOBAL-TOP1",
     category: "security",
     icon: <Award size={22} className="text-red-400" />,
     color: "red",
-    desc: "Ranked in the Top 2% globally on TryHackMe (Level 12 [GURU], World Rank: #42,194, 115+ completed rooms, 122-day streak, 23 badges, Diamond League).",
-    mainFile: "THM-Advent of Cyber 2022 PARTH.pdf",
-    mainLabel: "🏆 View TryHackMe Certificate & Profile",
+    desc: "Ranked in the Top 1% globally on TryHackMe (Level 13 [LEGEND], World Rank: #24,609, 153 completed rooms, 181-day streak, 27 badges, Diamond League). All TryHackMe Advent of Cyber certificates are grouped below under THM Work.",
+    mainFile: "https://tryhackme.com/p/parthrspandey25",
+    mainLabel: "🏆 View TryHackMe Profile (Top 1%)",
+    subBadge: "THM Work — 3 Advent of Cyber Certificates",
+    subCerts: [
+      {
+        title: "TryHackMe Advent of Cyber 2024",
+        file: "THM-advert of 2024.pdf",
+        tag: "2024 Security Challenge",
+      },
+      {
+        title: "TryHackMe Advent of Cyber 2023",
+        file: "THM-advert of 2023.pdf",
+        tag: "2023 Security Challenge",
+      },
+      {
+        title: "TryHackMe Advent of Cyber 2022",
+        file: "THM-ADVERT OF 2022-PARTH.pdf",
+        tag: "2022 Security Challenge",
+      },
+    ],
   },
 
   // 11. EY GDS Cybersecurity Simulation

@@ -20,7 +20,7 @@ const COMMANDS = [
           Driven B.Tech CSE graduate (CGPA 8.3, GATE 355) with 10+ virtual internships across Zscaler, 
           Palo Alto, Fortinet, Google Cloud &amp; AWS. Certified in Google Cybersecurity Professional 
           &amp; Google IT Support, with hands-on training in Cisco CCNA / CompTIA Network+ and EC-Council CEH v13 (Unisoft). 
-          Ranked in TryHackMe Top 2% (Level 12 [GURU]) with 115+ rooms, a 122-day streak, and Diamond League standing. Actively auditing web application security 
+          Ranked in TryHackMe Top 1% (Level 13 [LEGEND]) with 153 rooms, a 181-day streak, and Diamond League standing. Actively auditing web application security 
           on PortSwigger Web Security Academy, OverTheWire wargames, and Hack The Box.
         </p>
       </div>
@@ -30,14 +30,14 @@ const COMMANDS = [
     cmd: "./tryhackme.sh",
     output: (
       <div className="space-y-2">
-        <p className="text-xs text-slate-500 mb-2">{"// TryHackMe Profile — parthrspandey25 [GURU Level 12]"}</p>
+        <p className="text-xs text-slate-500 mb-2">{"// TryHackMe Profile — parthrspandey25 [LEGEND Level 13]"}</p>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div className="bg-slate-800/60 border border-emerald-500/20 rounded-lg p-2.5 text-center">
-            <p className="text-lg font-extrabold text-emerald-400">Top 2%</p>
-            <p className="text-[10px] text-slate-500 font-mono">Global (#42,194)</p>
+            <p className="text-lg font-extrabold text-emerald-400">Top 1%</p>
+            <p className="text-[10px] text-slate-500 font-mono">Global (#24,609)</p>
           </div>
           <div className="bg-slate-800/60 border border-cyan-500/20 rounded-lg p-2.5 text-center">
-            <p className="text-lg font-extrabold text-cyan-400">115+</p>
+            <p className="text-lg font-extrabold text-cyan-400">153</p>
             <p className="text-[10px] text-slate-500 font-mono">Rooms Solved</p>
           </div>
           <div className="bg-slate-800/60 border border-orange-500/20 rounded-lg p-2.5 text-center">
@@ -85,7 +85,7 @@ const COMMANDS = [
         <p className="flex items-center gap-2 text-sm">
           <TryhackmeIcon size={13} className="text-rose-400" />
           <a href="https://tryhackme.com/p/parthrspandey25" target="_blank" rel="noopener noreferrer" className="text-slate-300 hover:text-rose-400 transition-colors">
-            tryhackme.com/p/parthrspandey25 <span className="text-xs text-rose-400 font-bold font-mono">[Top 2% | GURU]</span>
+            tryhackme.com/p/parthrspandey25 <span className="text-xs text-rose-400 font-bold font-mono">[Top 1% | LEGEND]</span>
           </a>
         </p>
         <p className="flex items-center gap-2 text-sm">
@@ -137,7 +137,7 @@ const COMMANDS = [
           <span className="text-emerald-400 font-semibold">ACTIVELY SEEKING:</span>
           <span className="text-slate-300">SOC Analyst / Cybersecurity Engineer / Pen Testing roles</span>
         </p>
-        <p><span className="text-cyan-400">Credentials &amp; Training:</span> <span className="text-slate-300">Google Cybersec Pro · Google IT Support · OWASP Top 10 · CEH v13 &amp; Network+ · TryHackMe Top 2% [GURU]</span></p>
+        <p><span className="text-cyan-400">Credentials &amp; Training:</span> <span className="text-slate-300">Google Cybersec Pro · Google IT Support · OWASP Top 10 · CEH v13 &amp; Network+ · TryHackMe Top 1% [LEGEND]</span></p>
         <p><span className="text-cyan-400">Current build:</span> <span className="text-slate-300">Home SOC Lab — Splunk SIEM + AWS CloudTrail ingestion</span></p>
         <p><span className="text-cyan-400">Location:</span> <span className="text-slate-300">India (Open to Remote)</span></p>
       </div>
