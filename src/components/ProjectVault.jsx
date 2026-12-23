@@ -47,6 +47,19 @@ const projects = [
     articleLabel: "View NIST IR Reports →",
   },
   {
+    title: "Incident Report IR-001 — AWS Root Console Login Without MFA",
+    description:
+      "End-to-end NIST SP 800-61 Rev. 2 SOC investigation from Splunk alert CR-02 (MITRE T1078) to closure. Includes raw CloudTrail JSON telemetry, Splunk IP-pivot timeline, documented analyst tuning mistakes (OR vs. AND rule logic), AWS CLI eradication commands, and preventive Organizations SCP.",
+    icon: <FileText className="text-rose-400" size={26} />,
+    color: "rose",
+    tags: ["NIST SP 800-61", "IR-001", "Splunk SPL", "AWS CloudTrail", "Root Cause Analysis", "SOC Triage"],
+    status: "completed",
+    featured: true,
+    github: "https://github.com/ParthPandey25/splunk-soc-aws-cloudtrail-lab/blob/main/incident_reports/IR-001_Root_Login_No_MFA.md",
+    articleUrl: "https://parthpandey25.github.io/parthpandey-cyberlab/posts/ir-001-aws-root-login-without-mfa-nist-incident-report/",
+    articleLabel: "Read IR-001 Case Study →",
+  },
+  {
     title: "Confessions of a Top 2% TryHackMe Practitioner — Where Tools Break",
     description:
       "Technical deep-dive into hands-on offensive security realities: four detailed breakdowns where standard automated tools failed (the 850k-word dictionary freeze, the Netcat dumb shell trap, the vanishing Meterpreter session, and modern Windows root DACLs) and the exact architectural troubleshooting pivots used to unlock the root shell.",
