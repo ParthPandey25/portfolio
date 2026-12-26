@@ -10,10 +10,10 @@ const PROJECT_BRIEFS = [
     objective:
       "Detect cloud credential abuse, privilege escalation, S3 exposure, and log tampering in AWS using Splunk Enterprise.",
     architecture: [
-      "AWS CloudTrail & VPC Flow Logs",
-      "Splunk HEC / Forwarder",
-      "12 SPL + 3 Sigma Rules",
-      "NIST SP 800-61 IR Reports",
+      { stage: "01 · Telemetry", title: "AWS Cloud Logs", detail: "CloudTrail & VPC Flow" },
+      { stage: "02 · Ingest", title: "Splunk HEC", detail: "aws:cloudtrail index" },
+      { stage: "03 · Detect", title: "Detection Engine", detail: "12 SPL + 3 Sigma Rules" },
+      { stage: "04 · Respond", title: "SOC Triage", detail: "NIST SP 800-61 Reports" },
     ],
     artifacts: [
       "queries/mitre_attack_rules.spl — 12 detection rules across 8 MITRE ATT&CK techniques",
@@ -29,10 +29,10 @@ const PROJECT_BRIEFS = [
     objective:
       "Segment an enterprise network into Outside, DMZ, and Internal zones and automatically audit firewall ACLs for risky rules.",
     architecture: [
-      "WAN (Sec Level 0)",
-      "Cisco ASA / Check Point VSX",
-      "DMZ (Sec 50) & Internal (Sec 100)",
-      "Python ACL Auditor",
+      { stage: "01 · Ingress", title: "WAN Perimeter", detail: "Security Level 0 (Deny)" },
+      { stage: "02 · Filter", title: "ASA / Check Point", detail: "Stateful ACL & NAT/PAT" },
+      { stage: "03 · Isolate", title: "DMZ & Internal", detail: "Sec Level 50 / 100" },
+      { stage: "04 · Audit", title: "Python Auditor", detail: "Flags Risky ACLs" },
     ],
     artifacts: [
       "configs/cisco_asa_edge_gateway.cfg — Hardened ASA ACLs, NAT/PAT & inspection",
@@ -48,10 +48,10 @@ const PROJECT_BRIEFS = [
     objective:
       "Parse raw Ethernet, IPv4/IPv6, TCP, UDP, and ICMP headers at wire speed without lock contention.",
     architecture: [
-      "Binary PCAP / Live NIC",
-      "Zero-Copy C++17 Struct Parser",
-      "Lock-Free std::atomic Counters",
-      "CLI Telemetry (PPS / Mbps)",
+      { stage: "01 · Capture", title: "PCAP / Live NIC", detail: "100k+ Packet Stream" },
+      { stage: "02 · Parse", title: "C++17 Dissector", detail: "Zero-Copy L2/L3/L4" },
+      { stage: "03 · Count", title: "Lock-Free Metrics", detail: "std::atomic Counters" },
+      { stage: "04 · Output", title: "CLI Telemetry", detail: "PPS & Mbps Breakdown" },
     ],
     artifacts: [
       "include/packet_parser.h — Packed L2/L3/L4 structs & atomic telemetry counters",
@@ -67,10 +67,10 @@ const PROJECT_BRIEFS = [
     objective:
       "Identify and remediate OWASP Top 10 & API Top 10 vulnerabilities in a full-stack financial ledger application.",
     architecture: [
-      "React 18 + Vite Client",
-      "Spring Boot 3 + Spring Security 6",
-      "Tenant-Isolated JPA Ledger",
-      "Python 7-Test Exploit Suite",
+      { stage: "01 · Client", title: "React 18 + Vite", detail: "HttpOnly / SameSite JWT" },
+      { stage: "02 · Gateway", title: "Spring Security 6", detail: "@PreAuthorize & DTOs" },
+      { stage: "03 · Storage", title: "Tenant-Scoped DB", detail: "Parameterized JPA" },
+      { stage: "04 · Verify", title: "Burp & Python", detail: "7/7 Exploit Checks" },
     ],
     artifacts: [
       "backend-java/ — @PreAuthorize RBAC, HttpOnly JWT, Bean Validation & @RestControllerAdvice",
@@ -86,10 +86,10 @@ const PROJECT_BRIEFS = [
     objective:
       "Perform a structured port-by-port vulnerability assessment on Metasploitable and Windows 7/10 hosts with CVSS remediation.",
     architecture: [
-      "Kali Linux Scanner",
-      "Nmap NSE (-sS -sV -O)",
-      "Metasploit Verification",
-      "CVSS Remediation Report",
+      { stage: "01 · Recon", title: "Kali Scanner", detail: "Host & Port Discovery" },
+      { stage: "02 · Enum", title: "Nmap NSE", detail: "-sS -sV -O & SMB Scripts" },
+      { stage: "03 · Verify", title: "Metasploit", detail: "CVE Exploit Validation" },
+      { stage: "04 · Remediate", title: "CVSS Report", detail: "Hardening Runbook" },
     ],
     artifacts: [
       "23 Open TCP Ports Audited — vsftpd 2.3.4 (CVE-2011-2523), Samba (CVE-2007-2447)",
@@ -104,10 +104,10 @@ const PROJECT_BRIEFS = [
     objective:
       "Safely triage a phishing-lure executable and trojanized DLL offline to identify sideloading and packed PE sections.",
     architecture: [
-      "Host-Only Kali VM",
-      "SHA-256 Chain of Custody",
-      "PE Header & objdump Analysis",
-      "IOC & VirusTotal Correlation",
+      { stage: "01 · Isolate", title: "Host-Only VM", detail: "Offline Kali Sandbox" },
+      { stage: "02 · Hash", title: "Chain of Custody", detail: "SHA-256 Verification" },
+      { stage: "03 · Inspect", title: "PE & objdump", detail: "Sideloading & Sections" },
+      { stage: "04 · Correlate", title: "IOC Intel", detail: "VirusTotal (3/71)" },
     ],
     artifacts: [
       "Static PE Inspection — Identified trojanized dbghelp.dll sideloading vector",
@@ -186,21 +186,49 @@ export default function ProjectInteractiveShowcaseModal({ project, onClose }) {
 
         {/* Architecture Flow */}
         {brief.architecture.length > 0 && (
-          <div className="space-y-2">
+          <div className="space-y-2.5">
             <p className="text-xs font-mono uppercase tracking-wider text-cyan-400 flex items-center gap-1.5">
-              <Layers size={14} /> Architecture Flow
+              <Layers size={14} /> Architecture Pipeline
             </p>
-            <div className="flex flex-wrap items-center gap-2">
-              {brief.architecture.map((step, idx) => (
-                <React.Fragment key={step}>
-                  <span className="px-3 py-1.5 rounded-lg text-xs font-mono bg-[#162038] text-slate-200 border border-slate-700/80">
-                    {step}
-                  </span>
-                  {idx < brief.architecture.length - 1 && (
-                    <span className="text-cyan-400 font-mono text-xs">→</span>
-                  )}
-                </React.Fragment>
-              ))}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {brief.architecture.map((step, idx) => {
+                const isObj = typeof step === "object";
+                const stageColors = [
+                  "border-cyan-500/35 bg-cyan-500/5",
+                  "border-indigo-500/35 bg-indigo-500/5",
+                  "border-emerald-500/35 bg-emerald-500/5",
+                  "border-amber-500/35 bg-amber-500/5",
+                ];
+                const labelColors = [
+                  "text-cyan-400",
+                  "text-indigo-400",
+                  "text-emerald-400",
+                  "text-amber-400",
+                ];
+                return (
+                  <div
+                    key={isObj ? step.stage : step}
+                    className={`relative rounded-xl border p-3.5 ${stageColors[idx % 4]}`}
+                  >
+                    <p className={`text-[10px] font-mono uppercase tracking-wider ${labelColors[idx % 4]}`}>
+                      {isObj ? step.stage : `0${idx + 1} · Step`}
+                    </p>
+                    <p className="text-sm font-bold text-slate-100 mt-1 leading-snug">
+                      {isObj ? step.title : step}
+                    </p>
+                    {isObj && (
+                      <p className="text-xs text-slate-400 font-mono mt-1">
+                        {step.detail}
+                      </p>
+                    )}
+                    {idx < brief.architecture.length - 1 && (
+                      <span className="hidden lg:flex items-center justify-center absolute -right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[#0f172a] border border-slate-700 text-cyan-400 text-[10px] font-mono z-10">
+                        →
+                      </span>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
         )}
