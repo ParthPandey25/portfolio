@@ -331,7 +331,7 @@ export default function TerminalHero() {
                 <Mail size={13} /> Email
               </a>
             </div>
-            <a href="/resume.pdf" download
+            <a href="/Parth_Pandey_Resume.pdf" download="Parth_Pandey_Resume.pdf"
               className="flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition-colors border border-emerald-500/30 px-3 py-1.5 rounded-md hover:border-emerald-400/60 hover:bg-emerald-500/10">
               <ExternalLink size={12} /> Download CV
             </a>

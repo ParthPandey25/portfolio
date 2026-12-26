@@ -130,8 +130,8 @@ export default function Navbar() {
               <TryhackmeIcon size={17} />
             </a>
             <a
-              href="/resume.pdf"
-              download
+              href="/Parth_Pandey_Resume.pdf"
+              download="Parth_Pandey_Resume.pdf"
               className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-gradient-to-r from-emerald-500/20 to-cyan-500/20 border border-emerald-500/30 text-emerald-300 hover:from-emerald-500/40 hover:to-cyan-500/40 hover:border-emerald-400/60 transition-all duration-300"
             >
               <Download size={14} />
@@ -206,7 +206,7 @@ export default function Navbar() {
                     <TryhackmeIcon size={14} /> TryHackMe
                   </a>
                 </div>
-                <a href="/resume.pdf" download className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-emerald-500/20 to-cyan-500/20 border border-emerald-500/30 text-emerald-300">
+                <a href="/Parth_Pandey_Resume.pdf" download="Parth_Pandey_Resume.pdf" className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-emerald-500/20 to-cyan-500/20 border border-emerald-500/30 text-emerald-300">
                   <Download size={13} /> Resume
                 </a>
               </div>
