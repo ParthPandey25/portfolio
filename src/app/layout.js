@@ -1,16 +1,16 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Parth Pandey — Cybersecurity Engineer | Red Team & Blue Team",
+  title: "Parth Pandey — SOC Analyst | VAPT | Network & Cloud Security",
   description:
-    "Portfolio of Parth Pandey — Cybersecurity Engineer with expertise in Red Teaming, Blue Teaming, Check Point, Palo Alto, Zscaler Zero Trust, Splunk SIEM, AWS Cloud Security, and SOC operations.",
+    "Cybersecurity portfolio of Parth Pandey — SOC Operations, Splunk SIEM, VAPT, Enterprise Firewalls (Check Point, Palo Alto, Fortinet, Zscaler), and AWS Cloud Security.",
   keywords:
-    "Parth Pandey, Cybersecurity, Network Security, SOC Analyst, SIEM, Splunk, Check Point, Palo Alto, Zscaler, AWS, Portfolio",
+    "Parth Pandey, SOC Analyst, VAPT, Cybersecurity Portfolio, Splunk SIEM, AWS CloudTrail, Check Point, Palo Alto, Zscaler, TryHackMe",
   authors: [{ name: "Parth Pandey" }],
   openGraph: {
-    title: "Parth Pandey — Cybersecurity Engineer | Red Team & Blue Team",
+    title: "Parth Pandey — SOC Analyst | VAPT | Network & Cloud Security",
     description:
-      "Interactive cybersecurity portfolio showcasing expertise in enterprise firewalls, zero-trust, SIEM, ethical hacking, and cloud security.",
+      "Fast, high-signal cybersecurity portfolio showcasing Blue Team SOC detection engineering, Red Team VAPT reports, and network security tools.",
     type: "website",
   },
 };
@@ -18,13 +18,13 @@ export const metadata = {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#020617",
+  themeColor: "#070b12",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col bg-[#020617] text-slate-300">
+    <html lang="en" className="h-full antialiased dark">
+      <body className="min-h-full flex flex-col bg-[#070b12] text-slate-200">
         {children}
       </body>
     </html>
