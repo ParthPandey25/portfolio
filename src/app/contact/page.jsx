@@ -83,9 +83,13 @@ export default function ContactPage() {
           {/* Left — Contact info */}
           <div className="lg:col-span-2 space-y-4">
             <p className="text-slate-400 text-sm leading-relaxed mb-6">
-              Looking for a dedicated <strong className="text-slate-200">Blue Team SOC Analyst</strong> or{" "}
-              <strong className="text-slate-200">Network Security Engineer</strong>?
-              I&apos;m open to full-time roles, remote opportunities, and collaborative projects.
+              Looking for an entry-level{" "}
+              <strong className="text-slate-200">SOC Analyst</strong>,{" "}
+              <strong className="text-slate-200">Security Analyst</strong>,{" "}
+              <strong className="text-slate-200">Network / Cloud Security Engineer</strong>,{" "}
+              <strong className="text-slate-200">VAPT Analyst</strong>, or{" "}
+              <strong className="text-slate-200">Linux Systems Engineer</strong>?
+              I&apos;m an immediate joiner open to full-time roles, relocation, remote opportunities, and collaborative security projects.
               Let&apos;s connect!
             </p>
 
