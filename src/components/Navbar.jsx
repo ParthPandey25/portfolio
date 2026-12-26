@@ -34,9 +34,9 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
           scrolled
-            ? "bg-slate-950/90 backdrop-blur-xl border-b border-slate-800/70 shadow-[0_4px_30px_rgba(0,0,0,0.5)]"
+            ? "bg-[#0b1120]/90 backdrop-blur-xl border-b border-cyan-500/15 shadow-[0_4px_30px_rgba(0,0,0,0.45)]"
             : "bg-transparent"
         }`}
       >

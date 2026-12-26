@@ -2,20 +2,18 @@ import React from "react";
 import Navbar from "@/components/Navbar";
 import ProjectVault from "@/components/ProjectVault";
 import SectionHeader from "@/components/SectionHeader";
-import InteractiveBackground from "@/components/InteractiveBackground";
 import Project3DVisualizer from "@/components/Project3DVisualizer";
 import Link from "next/link";
 
 export const metadata = {
   title: "Projects — Parth Pandey Portfolio",
   description:
-    "Security engineering and software projects by Parth Pandey — Splunk SIEM SOC Lab, C++ Packet Analyzer, Enterprise Firewall Topology, MERN Stack Web Clones.",
+    "Security engineering and software projects by Parth Pandey — Splunk SIEM SOC Lab, C++ Packet Analyzer, Enterprise Firewall Topology, and OWASP VAPT.",
 };
 
 export default function ProjectsPage() {
   return (
-    <main className="min-h-screen bg-[#020617] text-slate-300 relative">
-      <InteractiveBackground />
+    <main className="min-h-screen bg-transparent text-slate-200 relative">
       <Navbar />
 
       <div className="relative z-10 pt-28 pb-24 max-w-6xl mx-auto px-4">

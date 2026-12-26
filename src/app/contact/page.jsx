@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import SectionHeader from "@/components/SectionHeader";
-import InteractiveBackground from "@/components/InteractiveBackground";
 import Link from "next/link";
 import {
   Mail,
@@ -68,8 +67,7 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#020617] text-slate-300 relative">
-      <InteractiveBackground />
+    <main className="min-h-screen bg-transparent text-slate-200 relative">
       <Navbar />
 
       <div className="relative z-10 pt-28 pb-24 max-w-5xl mx-auto px-4">

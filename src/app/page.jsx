@@ -18,7 +18,7 @@ export const metadata = {
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#070b12] text-slate-200 relative">
+    <main className="min-h-screen bg-transparent text-slate-200 relative">
       <Navbar />
 
       {/* ── 1. Hero Section ───────────────────────────────────────── */}
@@ -103,7 +103,7 @@ export default function Home() {
       </section>
 
       {/* ── Footer ────────────────────────────────────────────────── */}
-      <footer className="mt-24 border-t border-slate-800/80 bg-[#05080f] py-10">
+      <footer className="mt-24 border-t border-cyan-500/15 bg-[#080d1a]/90 py-10">
         <div className="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
           <div>
             <p className="font-mono text-sm font-bold">

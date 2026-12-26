@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import SectionHeader from "@/components/SectionHeader";
-import InteractiveBackground from "@/components/InteractiveBackground";
 import TiltCard from "@/components/TiltCard";
 import Link from "next/link";
 import { FileText, Calendar, ExternalLink, Tag, Award, Mic, ShieldAlert, Terminal, Layers, ArrowUpRight } from "lucide-react";
@@ -51,7 +50,7 @@ const technicalArticles = [
     link: "https://parthpandey25.github.io/parthpandey-cyberlab/posts/soc-splunk-siem-live-incident-investigation/",
   },
   {
-    title: "Confessions of a Top 2% TryHackMe Practitioner: Where Tools Break",
+    title: "Confessions of a Top 1% TryHackMe Practitioner: Where Tools Break",
     category: "Cybersecurity",
     badgeColor: "text-rose-400 border-rose-500/20 bg-rose-500/10",
     date: "October 2026",
@@ -98,8 +97,7 @@ export default function PublicationsPage() {
   const [proofOpen, setProofOpen] = useState(null);
 
   return (
-    <main className="min-h-screen bg-[#020617] text-slate-300 relative">
-      <InteractiveBackground />
+    <main className="min-h-screen bg-transparent text-slate-200 relative">
       <Navbar />
 
       <div className="relative z-10 pt-28 pb-24 max-w-4xl mx-auto px-4">

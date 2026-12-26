@@ -18,13 +18,13 @@ export const metadata = {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#070b12",
+  themeColor: "#0b1120",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className="h-full antialiased dark">
-      <body className="min-h-full flex flex-col bg-[#070b12] text-slate-200">
+      <body className="min-h-full flex flex-col bg-[#0b1120] text-slate-200">
         {children}
       </body>
     </html>

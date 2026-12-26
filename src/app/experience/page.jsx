@@ -2,7 +2,6 @@ import React from "react";
 import Navbar from "@/components/Navbar";
 import ExperienceTimeline from "@/components/ExperienceTimeline";
 import SectionHeader from "@/components/SectionHeader";
-import InteractiveBackground from "@/components/InteractiveBackground";
 import { Briefcase, GraduationCap, Calendar } from "lucide-react";
 import Link from "next/link";
 
@@ -20,8 +19,7 @@ const stats = [
 
 export default function ExperiencePage() {
   return (
-    <main className="min-h-screen bg-[#020617] text-slate-300 relative">
-      <InteractiveBackground />
+    <main className="min-h-screen bg-transparent text-slate-200 relative">
       <Navbar />
 
       <div className="relative z-10 pt-28 pb-24 max-w-4xl mx-auto px-4">

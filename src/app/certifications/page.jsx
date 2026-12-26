@@ -2,7 +2,6 @@ import React from "react";
 import Navbar from "@/components/Navbar";
 import CredentialGrid from "@/components/CredentialGrid";
 import SectionHeader from "@/components/SectionHeader";
-import InteractiveBackground from "@/components/InteractiveBackground";
 import { Award } from "lucide-react";
 import Link from "next/link";
 
@@ -22,8 +21,7 @@ const highlights = [
 
 export default function CertificationsPage() {
   return (
-    <main className="min-h-screen bg-[#020617] text-slate-300 relative">
-      <InteractiveBackground />
+    <main className="min-h-screen bg-transparent text-slate-200 relative">
       <Navbar />
 
       <div className="relative z-10 pt-28 pb-24 max-w-6xl mx-auto px-4">

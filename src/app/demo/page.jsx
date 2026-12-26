@@ -29,7 +29,7 @@ export default function DemoAuthPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#020617] flex items-center justify-center p-4">
+    <div className="min-h-screen bg-transparent flex items-center justify-center p-4">
       <Link href="/" className="absolute top-8 left-8 text-slate-400 hover:text-emerald-400 flex items-center gap-2 transition-colors">
         ← Back to Portfolio
       </Link>
