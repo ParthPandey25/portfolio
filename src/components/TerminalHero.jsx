@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Terminal, Mail, Phone, ChevronRight, ExternalLink, BookOpen } from "lucide-react";
+import { Terminal, Mail, ChevronRight, ExternalLink, BookOpen } from "lucide-react";
 import { GithubIcon, LinkedinIcon, TryhackmeIcon } from "./SocialIcons";
 
 const COMMANDS = [
@@ -65,10 +65,6 @@ const COMMANDS = [
           <a href="mailto:parthrspandey25@gmail.com" className="text-slate-300 hover:text-emerald-400 transition-colors">
             parthrspandey25@gmail.com
           </a>
-        </p>
-        <p className="flex items-center gap-2 text-sm">
-          <Phone size={13} className="text-emerald-400" />
-          <span className="text-slate-300">+91-9755591720</span>
         </p>
         <p className="flex items-center gap-2 text-sm">
           <GithubIcon size={13} className="text-emerald-400" />

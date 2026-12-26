@@ -8,7 +8,6 @@ import InteractiveBackground from "@/components/InteractiveBackground";
 import Link from "next/link";
 import {
   Mail,
-  Phone,
   MapPin,
   Send,
   CheckCircle2,
@@ -23,13 +22,6 @@ const SOCIAL = [
     value: "parthrspandey25@gmail.com",
     href: "mailto:parthrspandey25@gmail.com",
     color: "hover:border-emerald-500/50 hover:shadow-[0_8px_30px_rgba(16,185,129,0.15)]",
-  },
-  {
-    icon: <Phone size={18} className="text-cyan-400" />,
-    label: "Phone",
-    value: "+91-9755591720",
-    href: "tel:+919755591720",
-    color: "hover:border-cyan-500/50 hover:shadow-[0_8px_30px_rgba(6,182,212,0.15)]",
   },
   {
     icon: <GithubIcon size={18} className="text-purple-400" />,
