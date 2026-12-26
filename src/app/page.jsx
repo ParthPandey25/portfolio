@@ -91,7 +91,7 @@ export default function Home() {
             align="center"
           />
         </div>
-        <CredentialGrid />
+        <CredentialGrid limit={4} />
         <div className="mt-8 text-center">
           <Link
             href="/certifications"

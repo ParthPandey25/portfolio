@@ -137,27 +137,36 @@ export default function TerminalHero() {
                 <p className="text-xs text-slate-400 mt-0.5">OWASP Exploits Tested</p>
               </div>
               <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-3">
-                <p className="text-lg font-bold text-rose-400 font-mono">Grade &apos;O&apos;</p>
-                <p className="text-xs text-slate-400 mt-0.5">Zscaler Zero Trust</p>
+                <p className="text-lg font-bold text-indigo-400 font-mono">10 / 10</p>
+                <p className="text-xs text-slate-400 mt-0.5">Attack Scenarios Blocked (ASA)</p>
               </div>
             </div>
 
-            {/* Live TryHackMe Badge */}
-            <div className="rounded-xl bg-slate-950/80 border border-slate-800 p-3 flex flex-col items-center">
-              <a
-                href="https://tryhackme.com/p/parthrspandey25"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block w-full flex justify-center"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="https://tryhackme-badges.s3.amazonaws.com/parthrspandey25.png"
-                  alt="TryHackMe Live Badge — parthrspandey25"
-                  className="max-w-full h-auto rounded"
-                />
-              </a>
-            </div>
+            {/* TryHackMe Standing Card (Reliable, Zero Broken Image) */}
+            <a
+              href="https://tryhackme.com/p/parthrspandey25"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-between gap-3 rounded-xl bg-slate-950/80 border border-rose-500/25 hover:border-rose-400/50 p-3.5 transition-colors group"
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="p-2 rounded-lg bg-rose-500/10 border border-rose-500/25 text-rose-400 shrink-0">
+                  <TryhackmeIcon size={18} />
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm font-bold text-slate-100">TryHackMe · Top 1%</span>
+                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30">
+                      LEGEND L13
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-400 font-mono truncate mt-0.5">
+                    153 Rooms · 27 Badges · parthrspandey25
+                  </p>
+                </div>
+              </div>
+              <ArrowUpRight size={16} className="text-slate-500 group-hover:text-rose-400 shrink-0 transition-colors" />
+            </a>
           </div>
         </div>
       </div>

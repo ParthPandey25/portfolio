@@ -663,7 +663,7 @@ const CATEGORY_ACCENT = {
   publications: "text-violet-400",
 };
 
-export default function CredentialGrid() {
+export default function CredentialGrid({ limit = null }) {
   const [filter, setFilter] = useState("all");
   const [expandedFolders, setExpandedFolders] = useState({});
 
@@ -674,44 +674,49 @@ export default function CredentialGrid() {
     }));
   };
 
-  const displayed =
+  const filtered =
     filter === "all" ? ALL_CREDS : ALL_CREDS.filter((c) => c.category === filter);
+  const displayed = limit ? filtered.slice(0, limit) : filtered;
 
   const countFor = (f) =>
     f === "all" ? ALL_CREDS.length : ALL_CREDS.filter((c) => c.category === f).length;
 
   return (
     <div className="w-full max-w-6xl mx-auto px-4">
-      {/* Intro info banner */}
-      <div className="mb-8 p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-xs text-slate-400 flex flex-wrap items-center justify-between gap-3">
-        <span className="flex items-center gap-2">
-          <Sparkles size={14} className="text-emerald-400" />
-          <span>
-            <strong className="text-slate-200">Hierarchical Credential Architecture:</strong> Major programs bundle the final internship/specialization credential with nested course modules.
-          </span>
-        </span>
-        <span className="font-mono text-emerald-400 text-[11px]">
-          {ALL_CREDS.length} Master Programs · 35+ Sub-Certificates
-        </span>
-      </div>
+      {!limit && (
+        <>
+          {/* Intro info banner */}
+          <div className="mb-8 p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-xs text-slate-400 flex flex-wrap items-center justify-between gap-3">
+            <span className="flex items-center gap-2">
+              <Sparkles size={14} className="text-emerald-400" />
+              <span>
+                <strong className="text-slate-200">Hierarchical Credential Architecture:</strong> Major programs bundle the final internship/specialization credential with nested course modules.
+              </span>
+            </span>
+            <span className="font-mono text-emerald-400 text-[11px]">
+              {ALL_CREDS.length} Master Programs · 35+ Sub-Certificates
+            </span>
+          </div>
 
-      {/* Filter tabs */}
-      <div className="flex flex-wrap justify-center gap-2 mb-10">
-        {FILTERS.map((f) => (
-          <button
-            key={f}
-            onClick={() => setFilter(f)}
-            className={`px-4 py-1.5 rounded-full text-sm font-mono border transition-all ${
-              filter === f
-                ? "bg-gradient-to-r from-emerald-500/20 to-cyan-500/20 border-emerald-500/40 text-emerald-300"
-                : "border-slate-700 text-slate-400 hover:border-slate-500 hover:text-slate-200"
-            }`}
-          >
-            {FILTER_LABELS[f]}
-            <span className="ml-1.5 text-xs text-slate-500">({countFor(f)})</span>
-          </button>
-        ))}
-      </div>
+          {/* Filter tabs */}
+          <div className="flex flex-wrap justify-center gap-2 mb-10">
+            {FILTERS.map((f) => (
+              <button
+                key={f}
+                onClick={() => setFilter(f)}
+                className={`px-4 py-1.5 rounded-full text-sm font-mono border transition-all ${
+                  filter === f
+                    ? "bg-gradient-to-r from-emerald-500/20 to-cyan-500/20 border-emerald-500/40 text-emerald-300"
+                    : "border-slate-700 text-slate-400 hover:border-slate-500 hover:text-slate-200"
+                }`}
+              >
+                {FILTER_LABELS[f]}
+                <span className="ml-1.5 text-xs text-slate-500">({countFor(f)})</span>
+              </button>
+            ))}
+          </div>
+        </>
+      )}
 
       {/* Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
