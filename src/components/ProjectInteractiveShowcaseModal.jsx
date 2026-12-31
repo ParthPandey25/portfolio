@@ -23,6 +23,11 @@ const PROJECT_BRIEFS = [
     ],
     reproduce: "git clone https://github.com/ParthPandey25/splunk-soc-aws-cloudtrail-lab.git && cd splunk-soc-aws-cloudtrail-lab && docker compose up -d",
     metrics: ["18/20 Attacks Caught (90%)", "40% False-Positive Reduction", "3 NIST IR Reports"],
+    screenshots: [
+      { src: "/demos/01-splunk-soc/01_splunk_ingest_events.png", caption: "CloudTrail Events Ingested in Splunk" },
+      { src: "/demos/01-splunk-soc/02_mitre_detection_hit.png", caption: "MITRE ATT&CK Detection Hit" },
+      { src: "/demos/01-splunk-soc/03_soc_dashboard.png", caption: "SOC Triage Dashboard" },
+    ],
   },
   {
     match: "Firewall",
@@ -80,6 +85,11 @@ const PROJECT_BRIEFS = [
     ],
     reproduce: "docker compose up --build",
     metrics: ["7/7 Exploit Checks Blocked", "OWASP API1/API3 & A01/A03/A07", "CVSS-Scored Findings"],
+    screenshots: [
+      { src: "/demos/03-finance-appsec/01_react_app_running.png", caption: "Hardened React + Spring Boot App" },
+      { src: "/demos/03-finance-appsec/03_burp_repeater_idor_blocked.png", caption: "Burp Repeater: IDOR 403 Forbidden" },
+      { src: "/demos/03-finance-appsec/04_postman_sqli_blocked.png", caption: "Postman: SQLi 400 Validation Reject" },
+    ],
   },
   {
     match: "Vulnerability Assessment",
@@ -116,6 +126,94 @@ const PROJECT_BRIEFS = [
     ],
     reproduce: "sha256sum sample.exe dbghelp.dll && objdump -h dbghelp.dll",
     metrics: ["Host-Only Safe Triage", "DLL Sideloading Identified", "SHA-256 Chain of Custody"],
+  },
+  {
+    match: "Packet Tracer",
+    objective:
+      "Design and verify a 3-zone Cisco enterprise network (OUTSIDE, DMZ, CORP, MGMT) enforcing Static/PAT NAT and Extended ACL isolation.",
+    architecture: [
+      { stage: "01 · Perimeter", title: "ISP-R1 (2811)", detail: "203.0.113.0/24 WAN" },
+      { stage: "02 · Edge", title: "HQ-EDGE-R1", detail: "NAT + OUTSIDE_IN ACL" },
+      { stage: "03 · Trunk", title: "CORE-SW1 (2950T)", detail: "802.1Q VLAN 10/20/99" },
+      { stage: "04 · Isolate", title: "DMZ_ISOLATION", detail: "Blocks DMZ -> Corp" },
+    ],
+    artifacts: [
+      "project6.pkt — Converged Cisco Packet Tracer lab topology",
+      "OUTSIDE_IN ACL — Anti-spoofing + HTTP-only (7 matches) to Static NAT 198.51.100.5",
+      "DMZ_ISOLATION ACL — Blocks DMZ-to-Corp lateral pivot (4 matches, 100% loss)",
+    ],
+    reproduce: "Open 06_packet-tracer-3zone-enterprise-lab/project6.pkt in Cisco Packet Tracer",
+    metrics: ["Static NAT HTTP Allowed", "DMZ->Corp Blocked (100%)", "3 VLANs Segmented"],
+    screenshots: [
+      { src: "/demos/06-packet-tracer/05_full_annotated_architecture.png", caption: "Full Annotated 3-Zone Architecture" },
+      { src: "/demos/06-packet-tracer/02_acl_and_nat_config.png", caption: "HQ-EDGE-R1 ACL Match & NAT Table" },
+      { src: "/demos/06-packet-tracer/03_dmz_http_allowed.png", caption: "External PC -> DMZ HTTP Allowed" },
+      { src: "/demos/06-packet-tracer/04_dmz_to_corp_blocked.png", caption: "DMZ -> Corp Pivot Blocked" },
+    ],
+  },
+  {
+    match: "Linux CIS",
+    objective:
+      "Automate CIS Linux Benchmark compliance checks and MITRE ATT&CK persistence hunting across Ubuntu, Kali, and RHEL hosts.",
+    architecture: [
+      { stage: "01 · SSH & Shadow", title: "CIS Baseline", detail: "sshd_config & 0o640" },
+      { stage: "02 · Firewall", title: "Host Perimeter", detail: "UFW / firewalld State" },
+      { stage: "03 · Hunt", title: "Persistence", detail: "systemd, cron, SSH keys" },
+      { stage: "04 · Report", title: "JSON Triage", detail: "linux_audit_report.json" },
+    ],
+    artifacts: [
+      "linux_security_audit.py — Zero-dependency Python 3 CIS + persistence auditor",
+      "linux_audit_report.json — Machine-readable SOC triage findings",
+    ],
+    reproduce: "sudo python3 linux_security_audit.py && cat linux_audit_report.json",
+    metrics: ["Zero Dependencies", "CIS + ATT&CK Mapping", "Verified on Kali & Ubuntu"],
+    screenshots: [
+      { src: "/demos/07-linux-cis-auditor/01_kali_audit_terminal.jpg", caption: "Kali Linux Audit Output (PASS: 4 | REVIEW: 6)" },
+      { src: "/demos/07-linux-cis-auditor/03_kali_audit_json_part1.jpg", caption: "JSON Report (CIS & Systemd)" },
+      { src: "/demos/07-linux-cis-auditor/04_kali_audit_json_part2.jpg", caption: "JSON Report (Cron Persistence)" },
+    ],
+  },
+  {
+    match: "Honeypot",
+    objective:
+      "Capture live attacker reconnaissance, credential brute-forcing, and SSH probes in real time and index telemetry into Splunk SIEM.",
+    architecture: [
+      { stage: "01 · Decoy", title: "SSH & HTTP", detail: "Ports :2222 & :8888" },
+      { stage: "02 · Attack", title: "Kali Attacker", detail: "Nmap NSE, curl, SSH" },
+      { stage: "03 · Tag", title: "MITRE Mapping", detail: "T1190, T1110, T1046" },
+      { stage: "04 · Index", title: "Splunk SIEM", detail: "21 Indexed Events" },
+    ],
+    artifacts: [
+      "honeypot_ssh_http.py — Multi-threaded deception sensor with optional Splunk HEC push",
+      "honeypot_events.json — Splunk-ready JSON-line telemetry",
+    ],
+    reproduce: "python honeypot_ssh_http.py --ssh-port 2222 --http-port 8888",
+    metrics: ["21 Splunk Events", "4 MITRE Techniques", "Live Kali Attack Verified"],
+    screenshots: [
+      { src: "/demos/08-honeypot-splunk/01_honeypot_live_alerts.png", caption: "Live Honeypot [ALERT] Telemetry" },
+      { src: "/demos/08-honeypot-splunk/02_kali_attack_against_honeypot.jpg", caption: "Kali Nmap/curl/SSH Attack" },
+      { src: "/demos/08-honeypot-splunk/03_splunk_honeypot_events.png", caption: "Splunk Enterprise 21 Events" },
+    ],
+  },
+  {
+    match: "Steganography",
+    objective:
+      "Upgrade plaintext LSB steganography to an authenticated AES-256-GCM covert channel with blue-team Shannon entropy steganalysis.",
+    architecture: [
+      { stage: "01 · Derive", title: "PBKDF2-SHA256", detail: "200k Iters + 16B Salt" },
+      { stage: "02 · Encrypt", title: "AES-256-GCM", detail: "AEAD Tag Integrity" },
+      { stage: "03 · Scatter", title: "1-Bit LSB PRNG", detail: "90.59 dB PSNR Stealth" },
+      { stage: "04 · Detect", title: "Steganalysis", detail: "Entropy & Bit-Plane" },
+    ],
+    artifacts: [
+      "stego_suite.py — Encode, authenticated decode, and blue-team analyze CLI",
+      "sample_lsb_plane.png — Extracted 1-bit LSB forensic visualization",
+    ],
+    reproduce: "python stego_suite.py analyze -i sample_stego.png --original sample_cover.png --lsb-map lsb.png",
+    metrics: ["90.59 dB PSNR", "AES-256-GCM AEAD", "0.99995 LSB Entropy"],
+    screenshots: [
+      { src: "/demos/09-steganography/03_steganalysis_and_lsb_map.png", caption: "Cover vs Stego (90.59 dB) vs LSB Bit-Plane" },
+    ],
   },
 ];
 
@@ -246,6 +344,36 @@ export default function ProjectInteractiveShowcaseModal({ project, onClose }) {
                 </li>
               ))}
             </ul>
+          </div>
+        )}
+
+        {/* Verified Proof Screenshots */}
+        {brief.screenshots && brief.screenshots.length > 0 && (
+          <div className="space-y-2.5">
+            <p className="text-xs font-mono uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+              <ShieldCheck size={14} /> Verified Execution Proof
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {brief.screenshots.map((shot) => (
+                <a
+                  key={shot.src}
+                  href={shot.src}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group rounded-xl overflow-hidden border border-slate-800 bg-[#0b1120] hover:border-cyan-500/45 transition-colors"
+                >
+                  <img
+                    src={shot.src}
+                    alt={shot.caption}
+                    className="w-full h-36 object-cover object-top group-hover:scale-[1.02] transition-transform duration-200"
+                    loading="lazy"
+                  />
+                  <p className="px-3 py-2 text-[11px] font-mono text-slate-300 border-t border-slate-800/80">
+                    {shot.caption} ↗
+                  </p>
+                </a>
+              ))}
+            </div>
           </div>
         )}
 

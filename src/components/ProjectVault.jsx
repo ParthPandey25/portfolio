@@ -64,6 +64,60 @@ const projects = [
     github: "https://github.com/ParthPandey25/cpp-packet-analyzer",
   },
 
+  // ── RED TEAM / VAPT & INFRASTRUCTURE ──
+  {
+    title: "Cisco Packet Tracer: 3-Zone Enterprise Network",
+    track: "blue",
+    trackLabel: "Blue Team / Network",
+    description:
+      "Built and converged a 3-zone enterprise topology (OUTSIDE, DMZ VLAN 20, CORP VLAN 10, MGMT VLAN 99) on Cisco 2811 routers and 2950T-24 switch with Router-on-a-Stick, Static/PAT NAT, and Extended ACLs (OUTSIDE_IN + DMZ_ISOLATION blocking DMZ-to-Corp lateral movement).",
+    icon: <Shield className="text-sky-400" size={22} />,
+    color: "cyan",
+    tags: ["Cisco Packet Tracer", "802.1Q VLANs", "Static/PAT NAT", "Extended ACLs", "DMZ Isolation"],
+    github: "https://github.com/ParthPandey25",
+    articleUrl: "https://parthpandey25.github.io/parthpandey-cyberlab/posts/2026-year-end-9-lab-security-engineering-portfolio-retrospective/",
+    articleLabel: "Lab Proof & Architecture",
+  },
+  {
+    title: "Linux CIS Hardening & Persistence Auditor",
+    track: "blue",
+    trackLabel: "Blue Team / DevSecOps",
+    description:
+      "Zero-dependency Python 3 host triage auditor for Ubuntu, Kali, and RHEL. Evaluates CIS SSH/shadow/firewall controls and hunts MITRE ATT&CK persistence across systemd units, cron jobs, and SSH authorized_keys—verified live on Kali & Ubuntu.",
+    icon: <Lock className="text-emerald-400" size={22} />,
+    color: "emerald",
+    tags: ["CIS Benchmarks", "Linux Hardening", "Persistence Hunting", "Python 3", "JSON Audit"],
+    github: "https://github.com/ParthPandey25",
+    articleUrl: "https://parthpandey25.github.io/parthpandey-cyberlab/posts/devsecops-security-engineering-what-actually-matters/",
+    articleLabel: "DevSecOps Deep-Dive",
+  },
+  {
+    title: "SSH & HTTP Honeypot -> Splunk SIEM Pipeline",
+    track: "blue",
+    trackLabel: "Blue Team / Deception",
+    description:
+      "Multi-threaded Python deception sensor emulating OpenSSH (:2222) and a corporate /admin portal (:8888), tagging live Kali Nmap/curl/SSH attacks with MITRE ATT&CK IDs (T1190, T1110, T1110.001, T1046) and indexing 21 events into Splunk Enterprise 9.2.",
+    icon: <Radar className="text-cyan-400" size={22} />,
+    color: "cyan",
+    tags: ["Deception Engineering", "Splunk SIEM", "MITRE ATT&CK", "JSON / HEC", "Live Telemetry"],
+    github: "https://github.com/ParthPandey25",
+    articleUrl: "https://parthpandey25.github.io/parthpandey-cyberlab/posts/2026-year-end-9-lab-security-engineering-portfolio-retrospective/",
+    articleLabel: "Live Telemetry Proof",
+  },
+  {
+    title: "Cryptographic LSB Steganography v2.0 & Steganalysis",
+    track: "red",
+    trackLabel: "Crypto & Steganalysis",
+    description:
+      "Upgraded LSB covert-channel suite using PBKDF2-HMAC-SHA256 (200k iterations) + AES-256-GCM authenticated encryption with salt-seeded PRNG pixel scattering (90.59 dB PSNR) and a Blue-Team steganalysis mode for Shannon entropy & LSB bit-plane extraction.",
+    icon: <Lock className="text-purple-400" size={22} />,
+    color: "purple",
+    tags: ["AES-256-GCM", "PBKDF2-SHA256", "90.59 dB PSNR", "Steganalysis", "OpenCV"],
+    github: "https://github.com/ParthPandey25",
+    articleUrl: "https://parthpandey25.github.io/parthpandey-cyberlab/posts/2026-year-end-9-lab-security-engineering-portfolio-retrospective/",
+    articleLabel: "PSNR & LSB Proof",
+  },
+
   // ── RED TEAM / VAPT ──
   {
     title: "Secure Finance Web App: OWASP Top 10 VAPT & Hardening",

@@ -5,6 +5,36 @@ import { FileText, BookOpen, ShieldAlert, ArrowUpRight } from "lucide-react";
 
 const writeups = [
   {
+    type: "DevSecOps · CI/CD & Container Hardening",
+    title: "DevSecOps Security Engineering: What Actually Matters in Production",
+    summary:
+      "Practitioner guide from AWS DevOps & AppSec pipelines: shift-left SAST/DAST/SCA gates, least-privilege IAM, Docker hardening, and a live showcase of our 7/7 OWASP Finance App & Linux CIS Auditor.",
+    tags: ["DevSecOps", "AWS IAM", "Docker", "CI/CD Gates"],
+    url: "https://parthpandey25.github.io/parthpandey-cyberlab/posts/devsecops-security-engineering-what-actually-matters/",
+    icon: <ShieldAlert size={20} className="text-emerald-400" />,
+    accent: "hover:border-emerald-500/45",
+  },
+  {
+    type: "GRC · NIST CSF / ISO 27001 / CIS Case Study",
+    title: "GRC in Practice: Rules, Protocols & A Dual-Breach Case Study",
+    summary:
+      "How Governance, Risk, and Compliance maps directly to engineering controls—walking through an end-to-end breach scenario across AWS Root IAM, DMZ lateral movement, and Linux CIS auditing.",
+    tags: ["NIST CSF 2.0", "ISO 27001", "CIS v8", "Risk Triage"],
+    url: "https://parthpandey25.github.io/parthpandey-cyberlab/posts/grc-in-practice-nist-iso27001-cis-real-world-breach-scenario/",
+    icon: <BookOpen size={20} className="text-cyan-400" />,
+    accent: "hover:border-cyan-500/45",
+  },
+  {
+    type: "2026 Retrospective · 9 Verified Labs",
+    title: "9 Production-Grade Security Labs: Proof, Metrics & Certs",
+    summary:
+      "Year-end engineering retrospective uniting all 9 verified labs (Splunk SOC, Packet Tracer 3-Zone, Burp/Postman OWASP, Honeypot->Splunk, Linux CIS, Steganalysis) with live screenshots.",
+    tags: ["9 Verified Labs", "Splunk", "Packet Tracer", "Burp Suite"],
+    url: "https://parthpandey25.github.io/parthpandey-cyberlab/posts/2026-year-end-9-lab-security-engineering-portfolio-retrospective/",
+    icon: <FileText size={20} className="text-purple-400" />,
+    accent: "hover:border-purple-500/45",
+  },
+  {
     type: "Incident Investigation · NIST SP 800-61",
     title: "IR-001: AWS Root Console Login Without MFA",
     summary:
